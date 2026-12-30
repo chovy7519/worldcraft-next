@@ -1,0 +1,716 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "WorldCraft Urban Grids Parameter Knowledge Base",
+  "description": "Machine-readable urban-morphology parameters for 12 canonical regular city grid archetypes aligned with Joan Busquets, Dingliang Yang & Michael Keller's Urban Grids: Handbook for Regular City Design (ORO Editions / Harvard GSD, 2019) and published comparative urban-morphology literature. Designed for direct consumption by WorldCraft V4 PCG solvers, validation gates, and AI Agents.",
+  "usageContract": {
+    "units": "meters for all spatial dimensions; floors for height counts; [0..1] ratios for probabilities, coverage, and mixes",
+    "weightInvariant": "typologyMix and materialPaletteMix weights sum to 1.00 within each archetype",
+    "provenancePolicy": "Quantitative ranges synthesize verifiable public urban-planning standards, historical survey records, and published comparative morphology studies aligned with Busquets' taxonomy. No copyrighted verbatim text or unverified page citations are included."
+  },
+  "archetypes": {
+    "barcelona_eixample": {
+      "id": "barcelona_eixample",
+      "name": "Barcelona Eixample (Cerdà Chamfered Perimeter Grid)",
+      "region": "Western Europe / Mediterranean Coastal",
+      "category": "19th_century_expansion_perimeter_grid",
+      "blockSizeM": {
+        "widthMin": 100,
+        "widthTypical": 113.3,
+        "widthMax": 120,
+        "depthMin": 100,
+        "depthTypical": 113.3,
+        "depthMax": 120,
+        "shapeNote": "Square octagonal-chamfered blocks (20 m x 20 m 45-degree corner bevels creating plaza-like intersections and sheltered interior block gardens)"
+      },
+      "streetWidthM": {
+        "arterial": 30,
+        "collector": 20,
+        "local": 20,
+        "alley": 6
+      },
+      "parcelGrainM": {
+        "minWidth": 12,
+        "typicalWidth": 20,
+        "maxConsolidatedWidth": 48,
+        "depth": 26
+      },
+      "lotConsolidationProb": 0.14,
+      "figureGroundCoverage": {
+        "min": 0.42,
+        "target": 0.52,
+        "max": 0.62
+      },
+      "voidStrategy": "Mandatory interior block courtyard voids (28%-42% of block interior reserved as semi-public gardens/lightwells), 45-degree chamfered intersection plazas, plus occasional full-block diagonal-cut civic squares and superblock ('superilla') traffic-calmed green junctions.",
+      "heightDistribution": {
+        "distributionType": "streetwall_uniform_with_sparse_civic_spires",
+        "streetwallFloors": 6,
+        "medianFloors": 6,
+        "p90Floors": 8,
+        "peakFloors": 18,
+        "landmarkRatio": 0.04,
+        "targetHeightCV": 0.34
+      },
+      "typologyMix": {
+        "perimeter_courtyard_block": 0.54,
+        "chamfered_corner_mixed_use": 0.18,
+        "narrow_infill_townhouse": 0.14,
+        "interior_garden_pavilion": 0.08,
+        "civic_market_or_cultural_hall": 0.06
+      },
+      "materialPaletteMix": {
+        "warm_catalan_limestone_stucco": 0.42,
+        "terracotta_and_ochre_masonry": 0.24,
+        "modernista_ornate_stone_balcony": 0.16,
+        "contemporary_glass_stone_infill": 0.12,
+        "cast_iron_and_ceramic_market": 0.06
+      },
+      "coastalOrTopographyAdaptation": "Grid rotates ~45 degrees to cardinal axes for solar equity and meets the Mediterranean shoreline via diagonal avenues (Avinguda Diagonal, Paral·lel) and waterfront promenade superblocks (Vila Olímpica / Barceloneta transition) that open sea-view corridors.",
+      "provenanceNote": "Ildefons Cerdà's 1859 Plan Cerdà dimensions (113.3 m blocks, 20 m standard streets, 20 m corner chamfers) are widely published public planning history and a signature anchor case in Busquets' Urban Grids and Barcelona: The Urban Evolution of a Compact City."
+    },
+    "savannah_wards": {
+      "id": "savannah_wards",
+      "name": "Savannah Historic District (Oglethorpe Cellular Ward Grid)",
+      "region": "North America / Atlantic Coastal Plain",
+      "category": "cellular_open_space_ward_grid",
+      "blockSizeM": {
+        "widthMin": 30,
+        "widthTypical": 58,
+        "widthMax": 92,
+        "depthMin": 27,
+        "depthTypical": 36,
+        "depthMax": 55,
+        "shapeNote": "Modular ~180 m x 175 m Ward centered on a public green square (~60 m x 55 m), flanked N/S by lane-bisected Tything residential blocks and E/W by civic Trust lots"
+      },
+      "streetWidthM": {
+        "arterial": 23,
+        "collector": 15,
+        "local": 11,
+        "alley": 6.8
+      },
+      "parcelGrainM": {
+        "minWidth": 9,
+        "typicalWidth": 18,
+        "maxConsolidatedWidth": 42,
+        "depth": 27
+      },
+      "lotConsolidationProb": 0.12,
+      "figureGroundCoverage": {
+        "min": 0.30,
+        "target": 0.38,
+        "max": 0.46
+      },
+      "voidStrategy": "Cellular repeating public squares embedded directly in every ward (approx. 18%-22% of district land as shaded tree-canopy squares), service alleys bisecting residential tythings, and dedicated flanking Trust lots for civic landmarks.",
+      "heightDistribution": {
+        "distributionType": "low_human_scale_with_civic_steeples",
+        "streetwallFloors": 3,
+        "medianFloors": 3,
+        "p90Floors": 5,
+        "peakFloors": 10,
+        "landmarkRatio": 0.08,
+        "targetHeightCV": 0.38
+      },
+      "typologyMix": {
+        "rowhouse_stoop_streetwall": 0.44,
+        "detached_veranda_townhouse": 0.22,
+        "civic_trust_lot_hall_or_church": 0.14,
+        "carriage_house_alley_infill": 0.12,
+        "corner_commercial_shophouse": 0.08
+      },
+      "materialPaletteMix": {
+        "savannah_grey_and_red_brick": 0.40,
+        "warm_coastal_stucco_limestone": 0.30,
+        "painted_clapboard_timber": 0.18,
+        "wrought_iron_and_civic_stone": 0.12
+      },
+      "coastalOrTopographyAdaptation": "Cellular ward module steps gracefully down the Savannah River bluff via terraced factor-walk retaining walls and stepped pedestrian ramps connecting upper grid streets to waterfront warehouses.",
+      "provenanceNote": "James Oglethorpe's 1733 Savannah Plan (~600 x 540-600 ft wards, 60 x 90 ft tything lots, Trust lots flanking central squares) is extensively documented in New Georgia Encyclopedia and highlighted in Busquets' Urban Grids as the canonical open-space cellular grid."
+    },
+    "manhattan_avenues": {
+      "id": "manhattan_avenues",
+      "name": "Manhattan 1811 Grid (Anisotropic Avenue-Street Metropolitan Matrix)",
+      "region": "North America / Estuarine Island Metropolis",
+      "category": "anisotropic_metropolitan_high_density_grid",
+      "blockSizeM": {
+        "widthMin": 180,
+        "widthTypical": 240,
+        "widthMax": 280,
+        "depthMin": 58,
+        "depthTypical": 61,
+        "depthMax": 64,
+        "shapeNote": "Strongly elongated rectangular blocks (~61 m N-S depth x 180-280 m E-W length) creating dramatic hierarchical contrast between wide N-S commercial avenues and intimate E-W cross-streets"
+      },
+      "streetWidthM": {
+        "arterial": 30.5,
+        "collector": 24,
+        "local": 18.3,
+        "alley": 0
+      },
+      "parcelGrainM": {
+        "minWidth": 7.6,
+        "typicalWidth": 15.2,
+        "maxConsolidatedWidth": 65,
+        "depth": 30.5
+      },
+      "lotConsolidationProb": 0.28,
+      "figureGroundCoverage": {
+        "min": 0.50,
+        "target": 0.58,
+        "max": 0.68
+      },
+      "voidStrategy": "Macro central park reserve + diagonal Broadway intersection bow-tie plazas (Times Sq, Herald Sq, Madison Sq, Union Sq) + mid-block Privately Owned Public Spaces (POPS) and tower setback plazas.",
+      "heightDistribution": {
+        "distributionType": "log_normal_bimodal_streetwall_and_skyscrapers",
+        "streetwallFloors": 5,
+        "medianFloors": 9,
+        "p90Floors": 28,
+        "peakFloors": 52,
+        "landmarkRatio": 0.14,
+        "targetHeightCV": 0.78
+      },
+      "typologyMix": {
+        "narrow_brownstone_or_tenement_infill": 0.34,
+        "avenue_midrise_perimeter_loft": 0.26,
+        "stepped_art_deco_or_setback_tower": 0.16,
+        "slender_glass_curtain_skyscraper": 0.14,
+        "civic_cultural_or_transit_podium": 0.10
+      },
+      "materialPaletteMix": {
+        "historic_brownstone_and_red_brick": 0.32,
+        "limestone_and_art_deco_masonry": 0.24,
+        "curtain_wall_glass_steel": 0.24,
+        "dark_bronze_and_precast_modern": 0.12,
+        "cast_iron_ground_retail_arcade": 0.08
+      },
+      "coastalOrTopographyAdaptation": "Diagonal Broadway cuts across the orthogonal matrix generating triangular flatiron landmark sites and public squares; riverfront perimeter highways transition into linear waterfront parks and piers.",
+      "provenanceNote": "Commissioners' Plan of 1811 dimensions (200 ft block depth, 600-920 ft block length, 100 ft avenues, 60 ft cross-streets, 25 x 100 ft modular lots) are standard public records (Museum of the City of New York / Gotham Center) and central to Busquets' analysis of grid adaptability."
+    },
+    "san_francisco_embarcadero": {
+      "id": "san_francisco_embarcadero",
+      "name": "San Francisco Market St & Embarcadero (Dual-Grid Collision + Hillside Topography)",
+      "region": "North America / Pacific Coastal Hills",
+      "category": "colliding_dual_grid_and_topographic_coast",
+      "blockSizeM": {
+        "widthMin": 84,
+        "widthTypical": 125,
+        "widthMax": 180,
+        "depthMin": 84,
+        "depthTypical": 100,
+        "depthMax": 125,
+        "shapeNote": "Collision of ~125 m x 125 m North-of-Market blocks with ~180 m x 120 m South-of-Market (SoMa) blocks stitched along diagonal 36.5 m Market Street and curved Embarcadero seawall"
+      },
+      "streetWidthM": {
+        "arterial": 36.5,
+        "collector": 21,
+        "local": 15,
+        "alley": 6.5
+      },
+      "parcelGrainM": {
+        "minWidth": 7.6,
+        "typicalWidth": 15,
+        "maxConsolidatedWidth": 62,
+        "depth": 32
+      },
+      "lotConsolidationProb": 0.22,
+      "figureGroundCoverage": {
+        "min": 0.42,
+        "target": 0.50,
+        "max": 0.60
+      },
+      "voidStrategy": "Triangular wedge plazas generated along the Market Street diagonal collision seam, waterfront Embarcadero promenade & pier aprons, plus steep hilltop parks (Telegraph/Nob/Russian Hill) and narrow mid-block SoMa alleys.",
+      "heightDistribution": {
+        "distributionType": "power_law_transit_core_with_hill_stepping",
+        "streetwallFloors": 4,
+        "medianFloors": 6,
+        "p90Floors": 22,
+        "peakFloors": 46,
+        "landmarkRatio": 0.12,
+        "targetHeightCV": 0.74
+      },
+      "typologyMix": {
+        "bay_window_rowhouse_hillside_infill": 0.34,
+        "midrise_masonry_or_warehouse_loft": 0.24,
+        "slender_transit_core_skyscraper": 0.16,
+        "wedge_corner_flatiron_mixed_use": 0.14,
+        "waterfront_ferry_and_pier_pavilion": 0.12
+      },
+      "materialPaletteMix": {
+        "painted_victorian_timber_and_stucco": 0.30,
+        "warm_brick_and_terracotta_loft": 0.24,
+        "light_granite_and_precast_office": 0.22,
+        "reflective_coastal_glass_curtain": 0.16,
+        "industrial_steel_pier_shed": 0.08
+      },
+      "coastalOrTopographyAdaptation": "Orthogonal streets climb straight over steep coastal hills (creating dramatic stepped plinth skylines and cable-car vistas) while transitioning to a sweeping bayfront boulevard and piers along the curved shoreline.",
+      "provenanceNote": "Jasper O'Farrell's 1847 Market Street survey (120 ft / 36.5 m diagonal seam joining 412 ft square downtown blocks and 600 x 400 ft SoMa blocks) is documented in public San Francisco planning archives and analyzed in Busquets' Urban Grids under colliding/overlapping grids."
+    },
+    "vancouver_false_creek": {
+      "id": "vancouver_false_creek",
+      "name": "Vancouver Downtown & False Creek ('Vancouverism' Podium + Slender Point-Tower)",
+      "region": "North America / Pacific Bay & Mountains",
+      "category": "contemporary_coastal_podium_tower_grid",
+      "blockSizeM": {
+        "widthMin": 76,
+        "widthTypical": 120,
+        "widthMax": 152,
+        "depthMin": 68,
+        "depthTypical": 76,
+        "depthMax": 86,
+        "shapeNote": "Crisp orthogonal peninsula grid (~120 m x 76 m) opening directly onto continuous landscaped seawall promenades and protected mountain view cones"
+      },
+      "streetWidthM": {
+        "arterial": 24,
+        "collector": 18,
+        "local": 14,
+        "alley": 6.1
+      },
+      "parcelGrainM": {
+        "minWidth": 10,
+        "typicalWidth": 24,
+        "maxConsolidatedWidth": 66,
+        "depth": 36
+      },
+      "lotConsolidationProb": 0.26,
+      "figureGroundCoverage": {
+        "min": 0.34,
+        "target": 0.42,
+        "max": 0.50
+      },
+      "voidStrategy": "Strict tower-separation rules (>= 24 m between point towers), protected mountain-and-bay view cones, continuous public seawall greenbelt, mid-block mews passages, and planted podium roof gardens.",
+      "heightDistribution": {
+        "distributionType": "bimodal_podium_streetwall_plus_slender_point_towers",
+        "streetwallFloors": 4,
+        "medianFloors": 6,
+        "p90Floors": 26,
+        "peakFloors": 42,
+        "landmarkRatio": 0.18,
+        "targetHeightCV": 0.72
+      },
+      "typologyMix": {
+        "podium_with_slender_point_tower": 0.34,
+        "low_townhouse_and_retail_streetwall": 0.28,
+        "midrise_courtyard_perimeter_block": 0.20,
+        "waterfront_seawall_cultural_pavilion": 0.10,
+        "heritage_brick_warehouse_infill": 0.08
+      },
+      "materialPaletteMix": {
+        "seafoam_and_clear_glass_balcony_tower": 0.34,
+        "warm_brick_and_stone_townhouse_podium": 0.26,
+        "coastal_timber_and_architectural_concrete": 0.22,
+        "charcoal_metal_and_terracotta_midrise": 0.18
+      },
+      "coastalOrTopographyAdaptation": "Continuous public seawall promenade wraps the bay perimeter; waterfront row stays low (2-4F townhouses & parks) while slender point towers (600-750 m2 floorplates, slenderness 1:6-1:8) stagger inland to preserve mountain backdrops.",
+      "provenanceNote": "Synthesizes publicly documented City of Vancouver 'View Protection Guidelines' and False Creek North / Coal Harbour urban design standards (3-6F active podiums, slender point towers, >= 80 ft tower spacing, public seawall)."
+    },
+    "qingdao_fushan_bay": {
+      "id": "qingdao_fushan_bay",
+      "name": "Qingdao Fushan Bay & Badaguan (Bayfront CBD Skyline + Red-Tile Coastal Hills)",
+      "region": "East Asia / Yellow Sea Coastal Bay",
+      "category": "chinese_coastal_bayfront_and_hillside_hybrid",
+      "blockSizeM": {
+        "widthMin": 65,
+        "widthTypical": 105,
+        "widthMax": 150,
+        "depthMin": 55,
+        "depthTypical": 85,
+        "depthMax": 115,
+        "shapeNote": "Orthogonal bayfront CBD matrix along Donghai Rd / Hong Kong Middle Rd backed by inland expressway and curving contour streets wrapping red-tiled northern granite hills"
+      },
+      "streetWidthM": {
+        "arterial": 28,
+        "collector": 18,
+        "local": 12,
+        "alley": 6
+      },
+      "parcelGrainM": {
+        "minWidth": 14,
+        "typicalWidth": 28,
+        "maxConsolidatedWidth": 72,
+        "depth": 40
+      },
+      "lotConsolidationProb": 0.25,
+      "figureGroundCoverage": {
+        "min": 0.30,
+        "target": 0.40,
+        "max": 0.48
+      },
+      "voidStrategy": "Monumental waterfront civic axis plaza (May Fourth Square) anchoring the bayfront, coastal granite seawall boardwalk, broad landscaped avenue medians, and wooded hillside garden setbacks (Badaguan).",
+      "heightDistribution": {
+        "distributionType": "log_normal_bayfront_amphitheater",
+        "streetwallFloors": 4,
+        "medianFloors": 10,
+        "p90Floors": 28,
+        "peakFloors": 48,
+        "landmarkRatio": 0.14,
+        "targetHeightCV": 0.68
+      },
+      "typologyMix": {
+        "podium_and_slender_cbd_tower": 0.26,
+        "midrise_mixed_use_slab_or_courtyard": 0.24,
+        "low_bayfront_retail_and_cultural_pavilion": 0.18,
+        "red_tile_garden_villa_and_boutique_hotel": 0.18,
+        "terraced_coastal_apartment": 0.14
+      },
+      "materialPaletteMix": {
+        "reflective_blue_silver_curtain_glass": 0.28,
+        "warm_granite_and_limestone_podium": 0.24,
+        "ochre_stucco_and_red_clay_tile_roof": 0.22,
+        "white_architectural_concrete_terrace": 0.14,
+        "bronze_metal_and_terracotta_fins": 0.12
+      },
+      "coastalOrTopographyAdaptation": "Amphitheater coastal section: open seaside boardwalk -> low 2-4F cultural/commercial fringe -> stepped mid-rise & focal CBD skyscraper clusters anchored along Hong Kong Middle Rd -> red-tile stone villas nestled on northern green granite foothills.",
+      "provenanceNote": "Synthesized from public Qingdao urban planning morphology (Fushan Bay CBD, May Fourth Square waterfront open axis, and Badaguan garden-villa hillside conservation district)."
+    },
+    "xiamen_huandao": {
+      "id": "xiamen_huandao",
+      "name": "Xiamen Huandao & Siming (Scenic Ring Boulevard + Arcade Shophouse Transition)",
+      "region": "East Asia / Subtropical Island Coast",
+      "category": "subtropical_scenic_coast_and_arcade_grid",
+      "blockSizeM": {
+        "widthMin": 55,
+        "widthTypical": 90,
+        "widthMax": 135,
+        "depthMin": 48,
+        "depthTypical": 72,
+        "depthMax": 100,
+        "shapeNote": "Sweeping bay-parallel ring boulevard ('Huandao Rd') with perpendicular sea-view radials stepping inland into fine-grained arcade shophouse grids and clustered resort enclaves"
+      },
+      "streetWidthM": {
+        "arterial": 24,
+        "collector": 15,
+        "local": 10,
+        "alley": 5
+      },
+      "parcelGrainM": {
+        "minWidth": 8,
+        "typicalWidth": 20,
+        "maxConsolidatedWidth": 58,
+        "depth": 32
+      },
+      "lotConsolidationProb": 0.18,
+      "figureGroundCoverage": {
+        "min": 0.28,
+        "target": 0.38,
+        "max": 0.48
+      },
+      "voidStrategy": "Generous beachfront coastal park strip (40-80 m sand + palm lawn buffer seaward of ring boulevard), pocket tropical plaza squares at radial sea-view corridors, and shaded interior courtyard gardens.",
+      "heightDistribution": {
+        "distributionType": "coastal_stepped_view_envelope",
+        "streetwallFloors": 3,
+        "medianFloors": 6,
+        "p90Floors": 16,
+        "peakFloors": 34,
+        "landmarkRatio": 0.08,
+        "targetHeightCV": 0.58
+      },
+      "typologyMix": {
+        "coastal_arcade_shophouse_qilou": 0.26,
+        "midrise_courtyard_resort_block": 0.24,
+        "cascading_oceanfront_terrace": 0.20,
+        "low_beachfront_timber_pavilion": 0.18,
+        "inland_nodal_boutique_tower": 0.12
+      },
+      "materialPaletteMix": {
+        "warm_nanyang_cream_plaster_arcade": 0.30,
+        "minnan_red_brick_and_terracotta": 0.24,
+        "coastal_white_concrete_and_glass": 0.22,
+        "subtropical_timber_louvers_and_stone": 0.14,
+        "anodized_champagne_curtain_wall": 0.10
+      },
+      "coastalOrTopographyAdaptation": "Strict beachfront view-corridor height control keeps the outer bay band low (1-4F pavilions, parks, boutique villas) while rising gradually inland toward mountainous granite headlands and focused transit nodes.",
+      "provenanceNote": "Synthesized from published Xiamen Island coastal urban design studies (Huandao Road scenic corridor setbacks, Zhongshan Road Nanyang qilou arcade morphology, and Wuyuan Bay coastal stepping)."
+    },
+    "shanghai_lujiazui_hybrid": {
+      "id": "shanghai_lujiazui_hybrid",
+      "name": "Shanghai Concession-Lujiazui Hybrid (Fine-Grain Lilong Matrix vs. Megablock Skyline)",
+      "region": "East Asia / Estuarine Metropolis",
+      "category": "multi_scale_superblock_and_fine_grain_hybrid",
+      "blockSizeM": {
+        "widthMin": 70,
+        "widthTypical": 135,
+        "widthMax": 220,
+        "depthMin": 65,
+        "depthTypical": 110,
+        "depthMax": 180,
+        "shapeNote": "Juxtaposes fine-grained perimeter-framed Lilong blocks (~90 m x 80 m with internal pedestrian lanes) against monumental Lujiazui financial megablocks (~180 m x 150 m) framing a central green park"
+      },
+      "streetWidthM": {
+        "arterial": 32,
+        "collector": 20,
+        "local": 13,
+        "alley": 4.5
+      },
+      "parcelGrainM": {
+        "minWidth": 10,
+        "typicalWidth": 26,
+        "maxConsolidatedWidth": 78,
+        "depth": 38
+      },
+      "lotConsolidationProb": 0.30,
+      "figureGroundCoverage": {
+        "min": 0.32,
+        "target": 0.44,
+        "max": 0.56
+      },
+      "voidStrategy": "Central metropolitan park lawn (Lujiazui Central Green) surrounded by sculpted supertall towers, wide riverside promenade (Bund / Binjiang), plus intimate semi-private internal Lilong pedestrian alley networks.",
+      "heightDistribution": {
+        "distributionType": "extreme_bimodal_historic_base_and_supertall_cluster",
+        "streetwallFloors": 4,
+        "medianFloors": 8,
+        "p90Floors": 30,
+        "peakFloors": 56,
+        "landmarkRatio": 0.14,
+        "targetHeightCV": 0.85
+      },
+      "typologyMix": {
+        "perimeter_shophouse_wrapping_lilong_rows": 0.30,
+        "podium_and_sculpted_supertall_tower": 0.22,
+        "neoclassical_stone_waterfront_block": 0.18,
+        "midrise_mixed_use_slab": 0.18,
+        "low_cultural_museum_or_park_pavilion": 0.12
+      },
+      "materialPaletteMix": {
+        "historic_grey_red_shikumen_brick": 0.28,
+        "neoclassical_granite_and_limestone": 0.22,
+        "sculpted_curtain_glass_and_steel": 0.26,
+        "warm_champagne_aluminum_and_stone": 0.14,
+        "terracotta_and_dark_bronze_modern": 0.10
+      },
+      "coastalOrTopographyAdaptation": "Sweeping river-bend embankment separates low neoclassical heritage riverfront (Bund) from a dramatic clustered skyscraper pinnacle set back behind green public riverfront parks on the opposite peninsula.",
+      "provenanceNote": "Synthesized from published Shanghai urban morphology research (Dingliang Yang & Harvard GSD studies on Chinese urban grids, Lilong lane-house typomorphology, and Lujiazui masterplan spatial metrics)."
+    },
+    "changan_lifang": {
+      "id": "changan_lifang",
+      "name": "Tang Chang'an (Monumental Axial Supergrid & Walled Lifang Wards)",
+      "region": "East Asia / Imperial Chinese Capital",
+      "category": "imperial_axial_supergrid_and_walled_wards",
+      "blockSizeM": {
+        "widthMin": 500,
+        "widthTypical": 650,
+        "widthMax": 1000,
+        "depthMin": 500,
+        "depthTypical": 550,
+        "depthMax": 830,
+        "shapeNote": "Monumental walled city subdivided by grand cardinal avenues into walled Lifang super-wards (scaled 1:5 to ~110-150 m in compact 800 m diorama worlds), internally crossed by cruciform streets and nested courtyard enclosures"
+      },
+      "streetWidthM": {
+        "arterial": 150,
+        "collector": 45,
+        "local": 15,
+        "alley": 6
+      },
+      "parcelGrainM": {
+        "minWidth": 14,
+        "typicalWidth": 28,
+        "maxConsolidatedWidth": 72,
+        "depth": 36
+      },
+      "lotConsolidationProb": 0.22,
+      "figureGroundCoverage": {
+        "min": 0.32,
+        "target": 0.42,
+        "max": 0.52
+      },
+      "voidStrategy": "Monumental north-south imperial axis (Zhuque Avenue), dedicated East & West enclosed market squares, spacious temple/monastery garden compounds inside wards, and planted inner courtyards occupying 40%-55% of each compound lot.",
+      "heightDistribution": {
+        "distributionType": "strict_sumptuary_hierarchy_with_axial_monuments",
+        "streetwallFloors": 1,
+        "medianFloors": 1,
+        "p90Floors": 2,
+        "peakFloors": 7,
+        "landmarkRatio": 0.08,
+        "targetHeightCV": 0.46
+      },
+      "typologyMix": {
+        "single_entry_siheyuan_compound": 0.36,
+        "multi_entry_noble_mansion_san_jin": 0.20,
+        "market_arcade_and_fangmen_shophouse": 0.20,
+        "imperial_or_monastic_temple_complex": 0.14,
+        "timber_drum_tower_or_pagoda_accent": 0.10
+      },
+      "materialPaletteMix": {
+        "rammed_earth_and_grey_brick_wall": 0.36,
+        "vermilion_timber_and_white_plaster": 0.28,
+        "charcoal_grey_concave_clay_tile": 0.20,
+        "glazed_amber_or_green_ceremonial_tile": 0.10,
+        "carved_limestone_plinth_and_marble": 0.06
+      },
+      "coastalOrTopographyAdaptation": "Sited on a gently sloped auspicious river-valley basin ('背山面水') enclosed by battered rammed-earth city walls, projecting barbicans ('瓮城'), outer moat, and internal diversion canals feeding garden ponds.",
+      "provenanceNote": "Historical Tang Chang'an dimensions (108 wards of ~500-1000 m, Zhuque Avenue ~150 m, East/West Markets) are established archaeological records (Steinhardt, Chinese Imperial City Planning) and a foundational historical precedent in Busquets & Yang's Urban Grids."
+    },
+    "beijing_hutong_siheyuan": {
+      "id": "beijing_hutong_siheyuan",
+      "name": "Ming-Qing Beijing (Hutong Capillary Grid & Multi-Scale Siheyuan Fabric)",
+      "region": "East Asia / North China Plain",
+      "category": "hierarchical_hutong_and_courtyard_grid",
+      "blockSizeM": {
+        "widthMin": 65,
+        "widthTypical": 76,
+        "widthMax": 95,
+        "depthMin": 60,
+        "depthTypical": 70,
+        "depthMax": 82,
+        "shapeNote": "Parallel E-W Hutong alleys (~70 m apart, accommodating two back-to-back south-facing Siheyuan rows) framed by bustling N-S commercial avenues ('大街') lined with outward-facing timber shophouses"
+      },
+      "streetWidthM": {
+        "arterial": 24,
+        "collector": 12,
+        "local": 7,
+        "alley": 4.2
+      },
+      "parcelGrainM": {
+        "minWidth": 8,
+        "typicalWidth": 16,
+        "maxConsolidatedWidth": 44,
+        "depth": 32
+      },
+      "lotConsolidationProb": 0.16,
+      "figureGroundCoverage": {
+        "min": 0.42,
+        "target": 0.50,
+        "max": 0.58
+      },
+      "voidStrategy": "Fractal interior courtyard voids inside every residence (shaded by single jujube/pagoda trees), temple courtyard squares, lakeside water openings (Shichahai), and lively market widenings at avenue intersections.",
+      "heightDistribution": {
+        "distributionType": "low_horizontal_courtyard_sea_with_avenue_shophouses_and_gate_towers",
+        "streetwallFloors": 1,
+        "medianFloors": 1,
+        "p90Floors": 2,
+        "peakFloors": 4,
+        "landmarkRatio": 0.06,
+        "targetHeightCV": 0.36
+      },
+      "typologyMix": {
+        "standard_single_courtyard_siheyuan": 0.38,
+        "avenue_front_shop_back_house_qiandian_houzhai": 0.26,
+        "multi_courtyard_noble_residence_erjin_sanjin": 0.16,
+        "compact_three_sided_sanheyuan": 0.12,
+        "guildhall_temple_or_2f_tea_tavern": 0.08
+      },
+      "materialPaletteMix": {
+        "beijing_qingzhuan_grey_brick": 0.44,
+        "vermilion_painted_timber_shopfront": 0.22,
+        "weathered_slate_grey_tile_roof": 0.18,
+        "ochre_and_limestone_temple_wall": 0.10,
+        "imperial_glazed_gold_and_green_accent": 0.06
+      },
+      "coastalOrTopographyAdaptation": "Strict north-south solar orientation ('坐北朝南') across the flat basin, bending organically only around imperial lakes and inner moat canals where waterside tea pavilions and willow banks soften the orthogonal grain.",
+      "provenanceNote": "Based on Yuan Dadu / Ming-Qing Beijing planning rules (hutong spacing ~70 m / 50 paces, hutong widths <= 9 m down to 3-5 m, standard Siheyuan frontages 8-15 m up to multi-courtyard prince mansions) cited widely in Beijing urban morphology and Busquets & Yang's East Asian grid studies."
+    },
+    "suzhou_water_grid": {
+      "id": "suzhou_water_grid",
+      "name": "Suzhou Pingjiang (Dual Land-and-Water Double Chessboard Grid)",
+      "region": "East Asia / Jiangnan River Delta",
+      "category": "dual_water_land_interwoven_grid",
+      "blockSizeM": {
+        "widthMin": 45,
+        "widthTypical": 85,
+        "widthMax": 140,
+        "depthMin": 28,
+        "depthTypical": 42,
+        "depthMax": 62,
+        "shapeNote": "Parallel alternating water canals (4-6 m) and flagstone pedestrian lanes (3-5 m) ('水陆并行, 河街相邻') lined with narrow deep white-walled rowhouses and tucked-in scholar gardens"
+      },
+      "streetWidthM": {
+        "arterial": 12,
+        "collector": 7,
+        "local": 4.2,
+        "alley": 2.6
+      },
+      "parcelGrainM": {
+        "minWidth": 5.5,
+        "typicalWidth": 10.5,
+        "maxConsolidatedWidth": 38,
+        "depth": 24
+      },
+      "lotConsolidationProb": 0.12,
+      "figureGroundCoverage": {
+        "min": 0.44,
+        "target": 0.54,
+        "max": 0.64
+      },
+      "voidStrategy": "Linear canal-water corridors bridged every 60-90 m by single-arch stone bridges, pocket waterside boat landings ('河埠头'), narrow interior sky-wells ('天井'), and rare walled classical scholar gardens.",
+      "heightDistribution": {
+        "distributionType": "intimate_two_story_waterfront_rhythm_with_pagoda_markers",
+        "streetwallFloors": 2,
+        "medianFloors": 2,
+        "p90Floors": 2,
+        "peakFloors": 7,
+        "landmarkRatio": 0.05,
+        "targetHeightCV": 0.34
+      },
+      "typologyMix": {
+        "narrow_canal_rowhouse_with_skywell": 0.42,
+        "waterside_arcade_shophouse_and_teahouse": 0.26,
+        "multi_bay_merchant_courtyard_hall": 0.16,
+        "classical_scholar_garden_pavilion": 0.10,
+        "stone_bridgehead_guildhall_or_pagoda": 0.06
+      },
+      "materialPaletteMix": {
+        "jiangnan_whitewashed_lime_plaster": 0.46,
+        "dark_chestnut_timber_lattice_and_eaves": 0.24,
+        "black_slate_xiaqingwa_tile_and_matouqiang": 0.18,
+        "bluestone_quay_masonry": 0.12
+      },
+      "coastalOrTopographyAdaptation": "Engineered directly into flat delta wetlands: dual grid stitches water transit directly to rear domestic docks while front entries open onto stone lanes; slight curvature follows historic canal hydraulics.",
+      "provenanceNote": "Grounded in the 1229 CE Song Dynasty Pingjiang Tu stone-stele map and published Pingjiang Historic District measurements (4-6 m canals, ~3 m stone streets, narrow skywell rowhouses, stepped matouqiang fire-walls)."
+    },
+    "kyoto_machiya": {
+      "id": "kyoto_machiya",
+      "name": "Kyoto Historic Core (Heian-kyō Jōbō Grid + Deep Machiya Parcelization)",
+      "region": "East Asia / Mountain-Ringed Basin",
+      "category": "deep_fine_grain_perimeter_grid",
+      "blockSizeM": {
+        "widthMin": 110,
+        "widthTypical": 120,
+        "widthMax": 125,
+        "depthMin": 110,
+        "depthTypical": 120,
+        "depthMax": 125,
+        "shapeNote": "120 m x 120 m square Heian-kyō 'chō' blocks later subdivided by narrow internal passages ('roji') and razor-thin, ultra-deep 'unagi-no-nedoko' machiya lots fronting all four sides"
+      },
+      "streetWidthM": {
+        "arterial": 24,
+        "collector": 12,
+        "local": 6.5,
+        "alley": 2.8
+      },
+      "parcelGrainM": {
+        "minWidth": 4.5,
+        "typicalWidth": 6.5,
+        "maxConsolidatedWidth": 34,
+        "depth": 26
+      },
+      "lotConsolidationProb": 0.15,
+      "figureGroundCoverage": {
+        "min": 0.48,
+        "target": 0.56,
+        "max": 0.65
+      },
+      "voidStrategy": "Continuous micro-scale 'tsuboniwa' interior pocket gardens inside each deep townhouse, hidden mid-block 'roji' pedestrian alleys, plus major consolidated temple precincts and riverside Kamo green corridors.",
+      "heightDistribution": {
+        "distributionType": "fine_grain_low_rise_interior_framed_by_arterial_midrise",
+        "streetwallFloors": 2,
+        "medianFloors": 2,
+        "p90Floors": 6,
+        "peakFloors": 11,
+        "landmarkRatio": 0.06,
+        "targetHeightCV": 0.48
+      },
+      "typologyMix": {
+        "narrow_deep_machiya_townhouse": 0.44,
+        "arterial_midrise_modern_pencil_building": 0.22,
+        "mid_block_roji_courtyard_cluster": 0.14,
+        "consolidated_department_or_hotel_block": 0.12,
+        "wooden_shrine_or_temple_enclave": 0.08
+      },
+      "materialPaletteMix": {
+        "charred_cedar_and_lattice_timber": 0.36,
+        "warm_earthen_plaster_and_ibushi_tile": 0.26,
+        "modern_ceramic_tile_and_concrete_arterial": 0.22,
+        "minimalist_glass_and_aluminum_infill": 0.16
+      },
+      "coastalOrTopographyAdaptation": "Strict orthogonal grid adapts at its eastern/northern basin edges to mountain foothills (Higashiyama) where temple precincts step organically up wooded slopes while strict city height ordinances preserve mountain silhouettes.",
+      "provenanceNote": "Based on documented Heian-kyō ~120 m (40 jō) square chō blocks, Kyoto municipal height-district rules, and published machiya typomorphology (4-6 m maguchi frontage x 15-30+ m depth with tsuboniwa lightwells), featured in Busquets & Yang's East Asian grid comparisons."
+    }
+  }
+}
